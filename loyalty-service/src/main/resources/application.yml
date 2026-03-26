@@ -1,0 +1,41 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: loyalty-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/loyalty_db
+    username: oumaima
+    password: oumaima
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+  default-produces-media-type: application/json
+
+loyalty:
+  points:
+    default-expiration-days: 365
+    expiration-notify-days-before: 14
+    earn-rate-per-currency-unit: 1.0
+
+logging:
+  level:
+    org.hibernate.SQL: info
+
